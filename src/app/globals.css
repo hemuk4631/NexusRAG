@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 47%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 47% 14%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 215 24% 36%;
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 84%;
+    --input: 214 24% 82%;
+    --ring: 221 83% 47%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 224 30% 7%;
+    --foreground: 210 40% 96%;
+    --card: 224 28% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 224 28% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 217 91% 62%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 222 24% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 22% 15%;
+    --muted-foreground: 215 20% 72%;
+    --accent: 222 24% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 20% 20%;
+    --input: 222 20% 22%;
+    --ring: 217 91% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
+
+/* Accessible PrismJS Syntax Highlighting (Light & Dark WCAG AA) */
+.prism-code {
+  color: hsl(222 47% 14%);
+}
+.dark .prism-code {
+  color: hsl(210 40% 94%);
+}
+
+.prism-code .token.comment,
+.prism-code .token.prolog,
+.prism-code .token.doctype,
+.prism-code .token.cdata {
+  color: hsl(215 20% 42%);
+  font-style: italic;
+}
+.dark .prism-code .token.comment,
+.dark .prism-code .token.prolog,
+.dark .prism-code .token.doctype,
+.dark .prism-code .token.cdata {
+  color: hsl(215 20% 62%);
+}
+
+.prism-code .token.punctuation {
+  color: hsl(215 25% 38%);
+}
+.dark .prism-code .token.punctuation {
+  color: hsl(215 25% 74%);
+}
+
+.prism-code .token.property,
+.prism-code .token.tag,
+.prism-code .token.boolean,
+.prism-code .token.number,
+.prism-code .token.constant,
+.prism-code .token.symbol {
+  color: hsl(25 90% 38%);
+}
+.dark .prism-code .token.property,
+.dark .prism-code .token.tag,
+.dark .prism-code .token.boolean,
+.dark .prism-code .token.number,
+.dark .prism-code .token.constant,
+.dark .prism-code .token.symbol {
+  color: hsl(31 95% 68%);
+}
+
+.prism-code .token.selector,
+.prism-code .token.attr-name,
+.prism-code .token.string,
+.prism-code .token.char,
+.prism-code .token.builtin {
+  color: hsl(142 68% 28%);
+}
+.dark .prism-code .token.selector,
+.dark .prism-code .token.attr-name,
+.dark .prism-code .token.string,
+.dark .prism-code .token.char,
+.dark .prism-code .token.builtin {
+  color: hsl(142 70% 66%);
+}
+
+.prism-code .token.operator,
+.prism-code .token.entity,
+.prism-code .token.url,
+.prism-code .token.variable {
+  color: hsl(200 85% 35%);
+}
+.dark .prism-code .token.operator,
+.dark .prism-code .token.entity,
+.dark .prism-code .token.url,
+.dark .prism-code .token.variable {
+  color: hsl(196 90% 70%);
+}
+
+.prism-code .token.atrule,
+.prism-code .token.attr-value,
+.prism-code .token.keyword {
+  color: hsl(262 72% 45%);
+  font-weight: 500;
+}
+.dark .prism-code .token.atrule,
+.dark .prism-code .token.attr-value,
+.dark .prism-code .token.keyword {
+  color: hsl(270 90% 76%);
+}
+
+.prism-code .token.function,
+.prism-code .token.class-name {
+  color: hsl(221 82% 44%);
+}
+.dark .prism-code .token.function,
+.dark .prism-code .token.class-name {
+  color: hsl(212 96% 72%);
+}
